@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundBridge: Plataforma Inclusiva para a Comunidade Surda</title>
+    <meta name="description" content="Plataforma completa para inclusão da comunidade surda com tradutor, aprendizado de Libras, alertas visuais e mais.">
+    <meta name="keywords" content="Libras, deficiência auditiva, acessibilidade, inclusão, tradução, surdos">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- VLibras Widget -->
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+</head>
+<body>
+    <!-- Link de acessibilidade -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Widget VLibras -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-hands"></i>
+                    <span>Luiz Fernando</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#translator">Tradutor</a></li>
+                    <li><a href="#academy">Academia de Libras</a></li>
+                    <li><a href="#alerts">Alertas</a></li>
+                    <li><a href="#" id="login-btn"><i class="fas fa-user"></i> Entrar</a></li>
+                </ul>
+                <div class="accessibility-controls">
+                    <button class="accessibility-btn" id="contrast-toggle" aria-label="Alternar contraste">
+                        <i class="fas fa-adjust"></i>
+                    </button>
+                    <button class="accessibility-btn" id="font-increase" aria-label="Aumentar fonte">
+                        <i class="fas fa-text-height"></i>
+                    </button>
+                    <button class="accessibility-btn" id="font-decrease" aria-label="Diminuir fonte">
+                        <i class="fas fa-text-width"></i>
+                    </button>
+                    <button class="accessibility-btn" id="voice-assistant" aria-label="Assistente de voz">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="container">
+            <ul class="mobile-nav-links">
+                <li><a href="#home"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="#translator"><i class="fas fa-language"></i> Tradutor</a></li>
+                <li><a href="#academy"><i class="fas fa-graduation-cap"></i> Academia</a></li>
+                <li><a href="#alerts"><i class="fas fa-bell"></i> Alertas</a></li>
+                <li><a href="#" id="mobile-login-btn"><i class="fas fa-user"></i> Entrar</a></li>
+            </ul>
+            <div class="mobile-accessibility">
+                <button class="accessibility-btn" id="mobile-contrast-toggle">
+                    <i class="fas fa-adjust"></i> Contraste
+                </button>
+                <button class="accessibility-btn" id="mobile-font-increase">
+                    <i class="fas fa-text-height"></i> A+
+                </button>
+                <button class="accessibility-btn" id="mobile-font-decrease">
+                    <i class="fas fa-text-width"></i> A-
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modais -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> Entrar no Luiz Fernando</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                    <input type="email" id="email" required placeholder="seu@email.com">
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="password" required placeholder="Sua senha">
+                    <button type="button" id="toggle-password" class="eye-btn">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                <div class="form-footer">
+                    <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    <p class="signup-link">Não tem conta? <a href="#" id="show-signup">Cadastre-se</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-user-plus"></i> Criar Conta</h2>
+            <form id="signup-form">
+                <div class="input-group">
+                    <label for="signup-name"><i class="fas fa-user"></i> Nome Completo</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-email"><i class="fas fa-envelope"></i> E-mail</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password"><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="input-group">
+                    <label for="user-type"><i class="fas fa-users"></i> Tipo de Usuário</label>
+                    <select id="user-type" required>
+                        <option value="">Selecione...</option>
+                        <option value="surdo">Pessoa Surda</option>
+                        <option value="familia">Familiar</option>
+                        <option value="educador">Educador</option>
+                        <option value="empregador">Empregador</option>
+                        <option value="interprete">Intérprete</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-block">
+                    <i class="fas fa-user-plus"></i> Cadastrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main id="main-content">
+        <!-- Seção Hero -->
+        <section id="home" class="hero">
+            <div class="hero-video">
+                <div class="video-placeholder">
+                    <div class="hero-video-content">
+                        <div class="sign-animation">
+                            <div class="hand left"></div>
+                            <div class="hand right"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="fade-in">Luiz Fernando</h1>
+                <h2 class="fade-in">Conectando Mundos Através da Inclusão</h2>
+                <p class="fade-in delay-1">Tecnologia assistiva que traduz, educa e empodera a comunidade surda</p>
+                <div class="cta-buttons fade-in delay-2">
+                    <a href="#translator" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i> Experimente Agora
+                    </a>
+                    <a href="#academy" class="btn btn-secondary">
+                        <i class="fas fa-sign-language"></i> Aprender Libras
+                    </a>
+                </div>
+                <div class="hero-stats fade-in delay-3">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>+5.000</span>
+                        <p>Usuários Ativos</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-hands"></i>
+                        <span>+1.200</span>
+                        <p>Sinais de Libras</p>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-translate"></i>
+                        <span>+50.000</span>
+                        <p>Traduções Realizadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Recursos -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2 class="section-title">Nossos Recursos</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Tradutor Inteligente</h3>
+                        <p>Tradução em tempo real de voz para Libras e texto para voz</p>
+                        <a href="#translator" class="feature-link">Experimentar →</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Academia de Libras</h3>
+                        <p>Aprenda Libras com sinais oficiais, exercícios e desafios</p>
+                        <a href="#academy" class="feature-link">Aprender →</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Alertas Visuais</h3>
+                        <p>Transforma sons do ambiente em alertas visuais personalizados</p>
+                        <a href="#alerts" class="feature-link">Configurar →</a>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-closed-captioning"></i>
+                        </div>
+                        <h3>Legendas Automáticas</h3>
+                        <p>Gera legendas em tempo real para qualquer conteúdo de áudio</p>
+                        <a href="#translator" class="feature-link">Usar →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Tradutor -->
+        <section id="translator" class="translator">
+            <div class="container">
+                <h2 class="section-title">Tradutor Inteligente</h2>
+                <div class="translator-container">
+                    <!-- Fala para Texto/Libras -->
+                    <div class="translator-card fade-in">
+                        <div class="card-header">
+                            <i class="fas fa-microphone"></i>
+                            <h3>Fala para Texto/Libras</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <button id="start-recognition" class="btn btn-primary">
+                                    <i class="fas fa-microphone"></i> Iniciar Reconhecimento
+                                </button>
+                                <button id="stop-recognition" class="btn btn-secondary" style="display: none;">
+                                    <i class="fas fa-stop"></i> Parar
+                                </button>
+                            </div>
+                            <div class="recording-indicator" id="recording-indicator">
+                                <div class="recording-dot"></div>
+                                <span>Gravando... Fale agora</span>
+                            </div>
+                            <div class="transcript-box">
+                                <div id="speech-result" class="transcript-content">
+                                    <p class="placeholder">Fale algo para ver a transcrição aqui...</p>
+                                </div>
+                                <div class="transcript-actions">
+                                    <button id="copy-transcript" class="btn-small">
+                                        <i class="fas fa-copy"></i> Copiar
+                                    </button>
+                                    <button id="clear-transcript" class="btn-small">
+                                        <i class="fas fa-trash"></i> Limpar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="avatar-container">
+                                <div class="avatar" id="speech-avatar">
+                                    <i class="fas fa-sign-language"></i>
+                                </div>
+                                <div class="avatar-label">Avatar de Libras</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Texto para Voz/Libras -->
+                    <div class="translator-card fade-in delay-1">
+                        <div class="card-header">
+                            <i class="fas fa-keyboard"></i>
+                            <h3>Texto para Voz/Libras</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <textarea id="text-input" 
+                                          placeholder="Digite ou cole seu texto aqui para converter em voz e Libras..."
+                                          rows="4"></textarea>
+                            </div>
+                            <div class="voice-controls">
+                                <div class="voice-selector">
+                                    <label for="voice-select"><i class="fas fa-user"></i> Voz:</label>
+                                    <select id="voice-select">
+                                        <option value="">Carregando vozes...</option>
+                                    </select>
+                                </div>
+                                <div class="voice-preview">
+                                    <button id="preview-voice" class="btn-small">
+                                        <i class="fas fa-play"></i> Prévia
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button id="text-to-speech" class="btn btn-primary">
+                                    <i class="fas fa-volume-up"></i> Converter para Voz
+                                </button>
+                                <button id="translate-to-libras" class="btn btn-secondary">
+                                    <i class="fas fa-hands"></i> Traduzir para Libras
+                                </button>
+                            </div>
+                            <div class="avatar-container">
+                                <div class="avatar" id="text-avatar">
+                                    <i class="fas fa-sign-language"></i>
+                                </div>
+                                <div class="avatar-label">Visualização do Sinal</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Áudio para Legendas -->
+                <div class="translator-card full-width fade-in delay-2">
+                    <div class="card-header">
+                        <i class="fas fa-file-audio"></i>
+                        <h3>Áudio para Legendas</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="upload-section">
+                            <div class="upload-area" id="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>Arraste ou clique para fazer upload</h4>
+                                <p>Formatos suportados: MP3, WAV, M4A (até 50MB)</p>
+                                <input type="file" id="audio-upload" accept="audio/*" hidden>
+                                <button id="browse-btn" class="btn">
+                                    <i class="fas fa-folder-open"></i> Procurar Arquivo
+                                </button>
+                            </div>
+                            <div class="file-info" id="file-info"></div>
+                        </div>
+                        
+                        <div class="subtitles-controls">
+                            <button id="generate-subtitles" class="btn btn-primary" disabled>
+                                <i class="fas fa-closed-captioning"></i> Gerar Legendas
+                            </button>
+                            <div class="format-selector">
+                                <label for="subtitle-format">Formato:</label>
+                                <select id="subtitle-format">
+                                    <option value="srt">SRT</option>
+                                    <option value="vtt">VTT</option>
+                                    <option value="txt">Texto Simples</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container" id="progress-container" style="display: none;">
+                            <div class="progress-info">
+                                <span id="progress-text">Processando...</span>
+                                <span id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" id="progress"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="subtitles-result" id="subtitles-result">
+                            <div class="result-placeholder">
+                                <i class="fas fa-closed-captioning"></i>
+                                <p>Legendas geradas aparecerão aqui</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Academia de Libras -->
+        <section id="academy" class="academy">
+            <div class="container">
+                <h2 class="section-title">Academia de Libras</h2>
+                <p class="section-subtitle">Aprenda a Língua Brasileira de Sinais com sinais oficiais e didáticos</p>
+                
+                <!-- Dicionário Visual -->
+                <div class="academy-section" id="dictionary-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-book"></i> Dicionário Visual de Libras</h3>
+                        <div class="section-tools">
+                            <div class="search-container">
+                                <input type="text" id="dictionary-search" 
+                                       placeholder="Buscar palavra em português ou descrição do sinal..."
+                                       aria-label="Buscar no dicionário de Libras">
+                                <button id="search-btn" class="search-btn" aria-label="Buscar">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <button id="voice-search-btn" class="btn-small" aria-label="Busca por voz">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="categories">
+                        <div class="categories-scroll">
+                            <button class="category-btn active" data-category="all">
+                                <i class="fas fa-th"></i> Todos
+                            </button>
+                            <button class="category-btn" data-category="cumprimentos">
+                                <i class="fas fa-handshake"></i> Cumprimentos
+                            </button>
+                            <button class="category-btn" data-category="familia">
+                                <i class="fas fa-users"></i> Família
+                            </button>
+                            <button class="category-btn" data-category="comida">
+                                <i class="fas fa-utensils"></i> Comida
+                            </button>
+                            <button class="category-btn" data-category="cores">
+                                <i class="fas fa-palette"></i> Cores
+                            </button>
+                            <button class="category-btn" data-category="verbos">
+                                <i class="fas fa-running"></i> Verbos
+                            </button>
+                            <button class="category-btn" data-category="numeros">
+                                <i class="fas fa-sort-numeric-up"></i> Números
+                            </button>
+                            <button class="category-btn" data-category="emergencia">
+                                <i class="fas fa-first-aid"></i> Emergência
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-results" id="dictionary-results">
+                        <!-- Carregado via JavaScript -->
+                        <div class="loading-results">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Carregando dicionário de Libras...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-footer">
+                        <div class="results-info" id="results-info">
+                            Mostrando <span id="results-count">0</span> sinais
+                        </div>
+                        <button id="load-more" class="btn btn-outline" style="display: none;">
+                            <i class="fas fa-plus"></i> Carregar Mais
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Desafios Interativos -->
+                <div class="academy-section" id="challenges-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-gamepad"></i> Desafios Interativos</h3>
+                        <div class="user-progress">
+                            <div class="progress-circle">
+                                <svg width="60" height="60">
+                                    <circle class="progress-bg" cx="30" cy="30" r="28"></circle>
+                                    <circle class="progress-bar" cx="30" cy="30" r="28"></circle>
+                                </svg>
+                                <span id="progress-text">0%</span>
+                            </div>
+                            <div class="progress-info">
+                                <span class="level">Nível: <strong id="user-level">Iniciante</strong></span>
+                                <span class="xp">XP: <strong id="user-xp">0</strong>/1000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="challenges-container">
+                        <div class="challenge-card active" id="challenge-start">
+                            <div class="challenge-header">
+                                <h4>Desafio do Dia</h4>
+                                <span class="difficulty easy">Fácil</span>
+                            </div>
+                            <div class="challenge-content">
+                                <div class="challenge-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h5>Aprenda 5 Sinais Básicos</h5>
+                                <p>Teste seu conhecimento em sinais fundamentais da Libras</p>
+                                <div class="reward">
+                                    <i class="fas fa-gem"></i>
+                                    <span>Recompensa: 50 XP</span>
+                                </div>
+                            </div>
+                            <div class="challenge-stats">
+                                <div class="stat">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Acertos: <strong id="current-score">0</strong>/5</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-trophy"></i>
+                                    <span>Recorde: <strong id="high-score">0</strong></span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="start-challenge">
+                                <i class="fas fa-play"></i> Iniciar Desafio
+                            </button>
+                        </div>
+                        
+                        <div class="challenge-game" id="challenge-game" style="display: none;">
+                            <div class="game-header">
+                                <div class="game-info">
+                                    <span class="question-counter">
+                                        Pergunta <span id="current-question">1</span>/5
+                                    </span>
+                                    <div class="timer" id="timer">
+                                        <i class="fas fa-clock"></i>
+                                        <span id="time-left">30</span>s
+                                    </div>
+                                </div>
+                                <div class="game-score">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Pontos: <strong id="game-points">0</strong></span>
+                                </div>
+                            </div>
+                            
+                            <div class="game-question">
+                                <div class="question-sign" id="question-sign">
+                                    <!-- Sinal animado -->
+                                </div>
+                                <h3>Qual é o significado deste sinal?</h3>
+                            </div>
+                            
+                            <div class="game-options" id="game-options">
+                                <!-- Opções carregadas via JavaScript -->
+                            </div>
+                            
+                            <div class="game-feedback" id="game-feedback"></div>
+                            
+                            <div class="game-actions">
+                                <button class="btn btn-secondary" id="hint-btn">
+                                    <i class="fas fa-lightbulb"></i> Dica
+                                </button>
+                                <button class="btn btn-primary" id="next-question" style="display: none;">
+                                    <i class="fas fa-arrow-right"></i> Próxima
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultura Surda -->
+                <div class="academy-section" id="culture-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-theater-masks"></i> Cultura e Comunidade Surda</h3>
+                        <div class="culture-nav">
+                            <button class="culture-nav-btn active" data-tab="historia">
+                                <i class="fas fa-history"></i> História
+                            </button>
+                            <button class="culture-nav-btn" data-tab="gramatica">
+                                <i class="fas fa-hands"></i> Gramática
+                            </button>
+                            <button class="culture-nav-btn" data-tab="comunidade">
+                                <i class="fas fa-users"></i> Comunidade
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="culture-content active" id="historia-content">
+                        <div class="culture-hero">
+                            <h4>História da Libras no Brasil</h4>
+                            <p>Conheça a trajetória de luta e conquista da Língua Brasileira de Sinais</p>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">1857</div>
+                                <div class="timeline-content">
+                                    <h5>Fundação do INES</h5>
+                                    <p>Imperial Instituto de Surdos-Mudos, atual INES, onde começou o desenvolvimento da Libras através do método francês de sinais.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2002</div>
+                                <div class="timeline-content">
+                                    <h5>Reconhecimento Oficial</h5>
+                                    <p>A Lei nº 10.436 reconhece a Libras como meio legal de comunicação e expressão, um marco histórico para a comunidade surda brasileira.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2005</div>
+                                <div class="timeline-content">
+                                    <h5>Regulamentação</h5>
+                                    <p>O Decreto nº 5.626 regulamenta a Lei da Libras, garantindo direitos linguísticos e educacionais para pessoas surdas.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">Atualidade</div>
+                                <div class="timeline-content">
+                                    <h5>Libras como Língua Oficial</h5>
+                                    <p>Libras é a segunda língua oficial do Brasil, com mais de 5 milhões de usuários e presença em instituições educacionais em todo o país.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="culture-content" id="gramatica-content" style="display: none;">
+                        <div class="grammar-section">
+                            <h4>Gramática da Libras</h4>
+                            <div class="grammar-points">
+                                <div class="grammar-point">
+                                    <div class="grammar-icon">
+                                        <i class="fas fa-hand-paper"></i>
+                                    </div>
+                                    <div class="grammar-info">
+                                        <h5>Configuração de Mão</h5>
+                                        <p>Forma específica que a mão assume durante a produção do sinal. Existem mais de 60 configurações básicas na Libras.</p>
+                                    </div>
+                                </div>
+                                <div class="grammar-point">
+                                    <div class="grammar-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="grammar-info">
+                                        <h5>Ponto de Articulação</h5>
+                                        <p>Local onde o sinal é produzido no corpo ou no espaço neutro à frente do sinalizador.</p>
+                                    </div>
+                                </div>
+                                <div class="grammar-point">
+                                    <div class="grammar-icon">
+                                        <i class="fas fa-smile"></i>
+                                    </div>
+                                    <div class="grammar-info">
+                                        <h5>Expressão Facial</h5>
+                                        <p>Elemento fundamental que transmite informações gramaticais como negação, interrogação e intensidade.</p>
+                                    </div>
+                                </div>
+                                <div class="grammar-point">
+                                    <div class="grammar-icon">
+                                        <i class="fas fa-arrows-alt"></i>
+                                    </div>
+                                    <div class="grammar-info">
+                                        <h5>Movimento</h5>
+                                        <p>Trajetória e direção que a mão realiza durante a execução do sinal.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="culture-content" id="comunidade-content" style="display: none;">
+                        <div class="community-section">
+                            <h4>Comunidade Surda Brasileira</h4>
+                            <div class="community-highlights">
+                                <div class="highlight-card">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-paint-brush"></i>
+                                    </div>
+                                    <h5>Arte Surda</h5>
+                                    <p>Expressões artísticas que valorizam a visualidade e experiência surda.</p>
+                                </div>
+                                <div class="highlight-card">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-fist-raised"></i>
+                                    </div>
+                                    <h5>Ativismo</h5>
+                                    <p>Luta por direitos, acessibilidade e reconhecimento cultural.</p>
+                                </div>
+                                <div class="highlight-card">
+                                    <div class="highlight-icon">
+                                        <i class="fas fa-hands-helping"></i>
+                                    </div>
+                                    <h5>Solidariedade</h5>
+                                    <p>Rede de apoio e compartilhamento de experiências.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Alertas -->
+        <section id="alerts" class="alerts">
+            <div class="container">
+                <h2 class="section-title">Sistema de Alertas Visuais</h2>
+                <p class="section-subtitle">Transforme alertas sonoros em visuais para maior segurança e autonomia</p>
+                
+                <div class="alert-system">
+                    <div class="alert-visual-container">
+                        <div class="alert-visual" id="alert-visual">
+                            <div class="alert-status">
+                                <div class="status-icon">
+                                    <i class="fas fa-bell-slash"></i>
+                                </div>
+                                <span class="status-text">Sistema Inativo</span>
+                            </div>
+                        </div>
+                        <div class="alert-controls">
+                            <button id="enable-alerts" class="btn btn-primary">
+                                <i class="fas fa-bell"></i> Ativar Monitoramento
+                            </button>
+                            <button id="test-alert" class="btn btn-secondary">
+                                <i class="fas fa-bolt"></i> Testar Alerta
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-settings">
+                        <div class="setting-group">
+                            <h4><i class="fas fa-volume-up"></i> Sons Monitorados</h4>
+                            <div class="sound-grid" id="sound-grid">
+                                <div class="sound-item active" data-sound="alarme">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <span class="sound-name">Alarme de Incêndio</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="sound-item active" data-sound="campainha">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-door-closed"></i>
+                                    </div>
+                                    <span class="sound-name">Campainha</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="sound-item active" data-sound="choro">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-baby"></i>
+                                    </div>
+                                    <span class="sound-name">Choro de Bebê</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="sound-item active" data-sound="telefone">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <span class="sound-name">Telefone</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <div class="sound-item" data-sound="microwave">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-microwave"></i>
+                                    </div>
+                                    <span class="sound-name">Micro-ondas</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                </div>
+                                <div class="sound-item" data-sound="smoke">
+                                    <div class="sound-icon">
+                                        <i class="fas fa-smoking"></i>
+                                    </div>
+                                    <span class="sound-name">Detector de Fumaça</span>
+                                    <div class="sound-toggle">
+                                        <i class="fas fa-times"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h4><i class="fas fa-sliders-h"></i> Configurações</h4>
+                            <div class="settings-controls">
+                                <div class="control">
+                                    <label for="sensitivity">
+                                        <i class="fas fa-volume"></i> Sensibilidade
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="sensitivity" min="1" max="10" value="5">
+                                        <div class="slider-labels">
+                                            <span>Baixa</span>
+                                            <span id="sensitivity-value">5</span>
+                                            <span>Alta</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="control">
+                                    <label for="alert-type">
+                                        <i class="fas fa-bell"></i> Tipo de Alerta
+                                    </label>
+                                    <select id="alert-type">
+                                        <option value="flash">Piscar Tela</option>
+                                        <option value="vibration">Vibração</option>
+                                        <option value="both">Ambos</option>
+                                    </select>
+                                </div>
+                                <div class="control">
+                                    <label for="alert-volume">
+                                        <i class="fas fa-volume-up"></i> Volume do Alarme
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="alert-volume" min="0" max="100" value="70">
+                                        <div class="slider-labels">
+                                            <span>0%</span>
+                                            <span id="volume-value">70%</span>
+                                            <span>100%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-history">
+                        <h4><i class="fas fa-history"></i> Histórico de Alertas</h4>
+                        <div class="history-list" id="alert-history">
+                            <div class="history-empty">
+                                <i class="fas fa-history"></i>
+                                <p>Nenhum alerta detectado ainda</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Blog & Comunidade (Em Breve) -->
+        <section id="blog" class="blog">
+            <div class="container">
+                <h2 class="section-title">Blog & Comunidade</h2>
+                <div class="coming-soon-container">
+                    <div class="coming-soon-content">
+                        <i class="fas fa-blog"></i>
+                        <h3>Em Breve</h3>
+                        <p>Estamos desenvolvendo uma seção completa de blog e comunidade para compartilhamento de conhecimentos e experiências.</p>
+                        <p>Enquanto isso, explore nossas outras funcionalidades!</p>
+                        <div class="coming-soon-features">
+                            <div class="feature">
+                                <i class="fas fa-language"></i>
+                                <span>Tradutor Inteligente</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Academia de Libras</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bell"></i>
+                                <span>Sistema de Alertas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-hands"></i>
+                        <span>SoundBridge</span>
+                    </div>
+                    <p class="footer-description">
+                        Tecnologia que traduz, inclui e empodera a comunidade surda e com deficiência auditiva.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="#translator"><i class="fas fa-language"></i> Tradutor</a></li>
+                        <li><a href="#academy"><i class="fas fa-graduation-cap"></i> Academia</a></li>
+                        <li><a href="#alerts"><i class="fas fa-bell"></i> Alertas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#academy"><i class="fas fa-book"></i> Dicionário de Libras</a></li>
+                        <li><a href="#academy"><i class="fas fa-gamepad"></i> Desafios Interativos</a></li>
+                        <li><a href="#academy"><i class="fas fa-theater-masks"></i> Cultura Surda</a></li>
+                        <li><a href="#alerts"><i class="fas fa-sliders-h"></i> Configurações</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <ul class="footer-links">
+                        <li>
+                            <a href="mailto:lfns@aluno.ifnmg.edu.br">
+                                <i class="fas fa-envelope"></i> lfns@aluno.ifnmg.edu.br
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:+5589913411625">
+                                <i class="fas fa-phone"></i> (38) 99134-11625
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fas fa-map-marker-alt"></i> Minas Gerais, Brasil
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-info">
+                    <p>&copy; 2024 Luiz Fernando. Todos os direitos reservados.</p>
+                    <p>Desenvolvido com <i class="fas fa-heart"></i> para a comunidade surda.</p>
+                </div>
+                <div class="footer-badges">
+                    <span class="badge">
+                        <i class="fas fa-universal-access"></i> Acessibilidade
+                    </span>
+                    <span class="badge">
+                        <i class="fas fa-shield-alt"></i> Seguro
+                    </span>
+                    <span class="badge">
+                        <i class="fas fa-hand-peace"></i> Inclusão
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/speech-recognition.js"></script>
+    <script src="js/text-to-speech.js"></script>
+    <script src="js/audio-subtitles.js"></script>
+    <script src="js/academy.js"></script>
+    <script src="js/alerts.js"></script>
+    <script>
+       
+        // Inicializar quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 SoundBridge carregado com sucesso!');
+            
+            // Adicionar estilo para o widget VLibras
+            const vlibrasStyle = `
+                .vw-plugin-top-wrapper {
+                    z-index: 9999 !important;
+                }
+                .vw-plugin-top-wrapper button {
+                    background-color: #0056b3 !important;
+                    border-color: #0056b3 !important;
+                }
+            `;
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = vlibrasStyle;
+            document.head.appendChild(styleSheet);
+        });
+    </script>
+
+
+
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+</body>
+</html>
+

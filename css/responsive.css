@@ -1,0 +1,503 @@
+/* ==========================================================================
+   RESPONSIVE.CSS - DESIGN RESPONSIVO
+   ========================================================================== */
+
+/* Dispositivos muito pequenos (telefones, 576px para baixo) */
+@media (max-width: 576px) {
+    /* Ajustes gerais */
+    .container {
+        padding: 0 1rem;
+    }
+    
+    section {
+        padding: 2rem 0;
+    }
+    
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    h2 {
+        font-size: 1.75rem !important;
+    }
+    
+    h3 {
+        font-size: 1.5rem !important;
+    }
+    
+    /* Header */
+    .logo {
+        font-size: 1.2rem;
+    }
+    
+    .logo i {
+        font-size: 1.5rem;
+    }
+    
+    /* Hero section */
+    .hero {
+        min-height: auto;
+        padding: 3rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero h2 {
+        font-size: 1.25rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .hero-stats {
+        gap: 1.5rem;
+    }
+    
+    .stat span {
+        font-size: 1.5rem;
+    }
+    
+    /* Features grid */
+    .features-grid,
+    .resources-grid,
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    /* Translator */
+    .translator-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .translator-card {
+        padding: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .voice-controls,
+    .subtitles-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    /* Academy */
+    .academy-section {
+        padding: 1rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .search-container {
+        max-width: 100%;
+    }
+    
+    .dictionary-results {
+        grid-template-columns: 1fr;
+    }
+    
+    .categories-scroll {
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    
+    .category-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .challenges-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    /* Alerts */
+    .alert-visual {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .alert-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .sound-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Blog */
+    .forum-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .forum-topic {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .topic-link {
+        align-self: flex-end;
+    }
+    
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    /* Modais */
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 1.5rem;
+    }
+    
+    /* Utilitários */
+    .mt-1, .mt-2, .mb-1, .mb-2 {
+        margin: 0.5rem 0;
+    }
+}
+
+/* Dispositivos pequenos (telefones, 576px para cima) */
+@media (min-width: 576px) and (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+    
+    .features-grid,
+    .resources-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dictionary-results {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Dispositivos médios (tablets, 768px para cima) */
+@media (min-width: 768px) and (max-width: 992px) {
+    .container {
+        padding: 0 2rem;
+    }
+    
+    h1 {
+        font-size: 3rem;
+    }
+    
+    h2 {
+        font-size: 2.25rem;
+    }
+    
+    .features-grid,
+    .resources-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .dictionary-results {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Dispositivos grandes (desktops, 992px para cima) */
+@media (min-width: 992px) and (max-width: 1200px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .dictionary-results {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Dispositivos extra grandes (desktops grandes, 1200px para cima) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* Ajustes específicos para orientação paisagem em dispositivos móveis */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-stats {
+        margin-top: 1rem;
+    }
+    
+    .stat span {
+        font-size: 1.5rem;
+    }
+}
+
+/* Ajustes para telas de alta densidade (retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .logo i,
+    .feature-icon i,
+    .avatar i {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Suporte a modo escuro do sistema */
+@media (prefers-color-scheme: dark) {
+    :root:not(.high-contrast) {
+        --dark-text: #e9ecef;
+        --gray-100: #121212;
+        --gray-200: #1e1e1e;
+        --gray-300: #2d2d2d;
+        --gray-400: #3d3d3d;
+        --gray-500: #6c757d;
+        --gray-600: #adb5bd;
+        --gray-700: #dee2e6;
+        --gray-800: #f8f9fa;
+    }
+    
+    .feature-card,
+    .translator-card,
+    .academy-section,
+    .resource-card,
+    .blog-card,
+    .community-forum {
+        background: var(--gray-200);
+        border-color: var(--gray-300);
+    }
+}
+
+/* Redução de movimento para acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .fade-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    
+    .avatar {
+        animation: none !important;
+    }
+}
+
+/* Impressão */
+@media print {
+    header,
+    footer,
+    .cta-buttons,
+    .mobile-menu-btn,
+    .accessibility-controls {
+        display: none !important;
+    }
+    
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+        color: #000;
+        background: #fff;
+    }
+    
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+    
+    section {
+        padding: 1rem 0;
+        page-break-inside: avoid;
+    }
+    
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+    
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.9em;
+        font-weight: normal;
+    }
+    
+    .btn {
+        background: none !important;
+        color: #000 !important;
+        border: 1px solid #000 !important;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* Ajustes para navegadores específicos */
+@supports (-webkit-touch-callout: none) {
+    /* Safari/iOS específico */
+    input,
+    textarea,
+    select {
+        font-size: 16px; /* Evita zoom automático no iOS */
+    }
+}
+
+@supports (scrollbar-width: thin) {
+    /* Firefox */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #0056b3 #f8f9fa;
+    }
+}
+
+/* Classes utilitárias responsivas */
+.hidden-xs {
+    display: none;
+}
+
+.visible-xs {
+    display: block;
+}
+
+@media (min-width: 576px) {
+    .hidden-xs {
+        display: block;
+    }
+    
+    .visible-xs {
+        display: none;
+    }
+}
+
+.text-center-xs {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .text-center-xs {
+        text-align: left;
+    }
+}
+
+/* Grid responsivo para cards */
+.responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .responsive-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .responsive-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajustes de espaçamento responsivo */
+.responsive-padding {
+    padding: 2rem;
+}
+
+@media (max-width: 768px) {
+    .responsive-padding {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .responsive-padding {
+        padding: 1rem;
+    }
+}
+
+/* Ajustes de fonte responsiva */
+.responsive-text {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .responsive-text {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 576px) {
+    .responsive-text {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+}
